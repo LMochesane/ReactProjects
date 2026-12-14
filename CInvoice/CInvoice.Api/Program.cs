@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using CInvoice.Api.Data;
+using CInvoice.Api.Services;
 
 const string BlazorClientPolicy = "BlazorClientPolicy";
 
@@ -47,12 +48,16 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IInvoiceService, InvoiceService>();
 
 var app = builder.Build();
 
 // Seed Admin and TeamMember roles and accounts on startup
 using (var scope = app.Services.CreateScope())
 {
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.MigrateAsync();
     await DbInitializer.SeedUsersAndRolesAsync(scope.ServiceProvider);
 }
 

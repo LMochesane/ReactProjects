@@ -1,3 +1,4 @@
+using CInvoice.Shared.DTOs;
 using CInvoice.Shared.Enums;
 
 namespace CInvoice.Api.Models;
@@ -10,6 +11,8 @@ public class Invoice
     public DateTime DueDate { get; set; } = DateTime.UtcNow.AddDays(30);
     public InvoiceStatus Status { get; set; } = InvoiceStatus.Draft;
     public string? Notes { get; set; }
+    public decimal DiscountPercentage { get; set; }
+    public decimal TaxRate { get; set; } = InvoiceCalculator.StandardTaxRate;
 
     // Foreign Key Relationship
     public int ClientId { get; set; }
@@ -17,6 +20,13 @@ public class Invoice
 
     public ICollection<InvoiceItem> Items { get; set; } = new List<InvoiceItem>();
 
-    // Computed total helper
-    public decimal TotalAmount => Items.Sum(item => item.Quantity * item.UnitPrice);
+    public decimal TotalAmount => InvoiceCalculator.Calculate(
+        Items.Select(item => new UpsertInvoiceItemRequest
+        {
+            Description = item.Description,
+            Quantity = item.Quantity,
+            UnitPrice = item.UnitPrice
+        }),
+        DiscountPercentage,
+        TaxRate).TotalAmount;
 }

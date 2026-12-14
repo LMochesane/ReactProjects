@@ -5,51 +5,60 @@ using Microsoft.AspNetCore.Components.Authorization;
 
 namespace CInvoice.Client.Auth;
 
-public class ApiAuthenticationStateProvider(HttpClient httpClient) : AuthenticationStateProvider
+public sealed class ApiAuthenticationStateProvider : AuthenticationStateProvider
 {
-    private static readonly AuthenticationState AnonymousState =
-        new(new ClaimsPrincipal(new ClaimsIdentity()));
+    private readonly HttpClient _http;
+    private static readonly ClaimsPrincipal Anonymous = new(new ClaimsIdentity());
+
+    public ApiAuthenticationStateProvider(HttpClient http)
+    {
+        _http = http;
+    }
 
     public override async Task<AuthenticationState> GetAuthenticationStateAsync()
     {
         try
         {
-            var response = await httpClient.GetAsync("/api/auth/me");
+            var response = await _http.GetAsync("api/auth/me");
             if (response.StatusCode == HttpStatusCode.Unauthorized || !response.IsSuccessStatusCode)
             {
-                return AnonymousState;
+                return new AuthenticationState(Anonymous);
             }
 
-            var userInfo = await response.Content.ReadFromJsonAsync<CurrentUserDto>();
-            if (userInfo is null || string.IsNullOrWhiteSpace(userInfo.Email))
+            var user = await response.Content.ReadFromJsonAsync<CurrentUserDto>();
+            if (user is null || string.IsNullOrWhiteSpace(user.Email))
             {
-                return AnonymousState;
+                return new AuthenticationState(Anonymous);
             }
 
             var claims = new List<Claim>
             {
-                new(ClaimTypes.Name, userInfo.Email),
-                new(ClaimTypes.Email, userInfo.Email)
+                new(ClaimTypes.Name, user.Email),
+                new(ClaimTypes.Email, user.Email)
             };
 
-            if (userInfo.Roles is not null)
+            if (!string.IsNullOrWhiteSpace(user.UserName))
             {
-                claims.AddRange(userInfo.Roles.Select(role => new Claim(ClaimTypes.Role, role)));
+                claims.Add(new Claim("username", user.UserName));
             }
 
-            var identity = new ClaimsIdentity(claims, authenticationType: "Identity.Application");
+            var identity = new ClaimsIdentity(claims, authenticationType: "Cookie");
             return new AuthenticationState(new ClaimsPrincipal(identity));
         }
         catch
         {
-            return AnonymousState;
+            return new AuthenticationState(Anonymous);
         }
     }
 
-    public void NotifyAuthStateChanged()
+    public void NotifyAuthenticationStateChanged()
     {
         NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());
     }
 
-    public sealed record CurrentUserDto(string? Email, IEnumerable<string>? Roles);
+    private sealed class CurrentUserDto
+    {
+        public string? UserName { get; set; }
+        public string? Email { get; set; }
+    }
 }

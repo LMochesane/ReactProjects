@@ -1,105 +1,84 @@
+using CInvoice.Api.Services;
+using CInvoice.Shared.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using CInvoice.Api.Data;
-using CInvoice.Api.Models;
 
 namespace CInvoice.Api.Controllers;
 
 [Authorize]
 [Route("api/[controller]")]
 [ApiController]
-public class ClientsController : ControllerBase
+public sealed class ClientsController(IClientService clientService) : ControllerBase
 {
-    private readonly AppDbContext _context;
-
-    public ClientsController(AppDbContext context)
-    {
-        _context = context;
-    }
-
-    // GET: api/clients
+    /// <summary>Returns all clients ordered by name.</summary>
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Client>>> GetClients()
+    [ProducesResponseType(typeof(IReadOnlyList<ClientDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<ClientDto>>> GetClients(
+        CancellationToken cancellationToken)
     {
-        return await _context.Clients.ToListAsync();
+        var clients = await clientService.GetAllAsync(cancellationToken);
+        return Ok(clients);
     }
 
-    // GET: api/clients/5
-    [HttpGet("{id}")]
-    public async Task<ActionResult<Client>> GetClient(int id)
+    /// <summary>Returns a client by its identifier.</summary>
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(ClientDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClientDto>> GetClient(
+        int id,
+        CancellationToken cancellationToken)
     {
-        var client = await _context.Clients
-            .Include(c => c.Invoices)
-            .FirstOrDefaultAsync(c => c.Id == id);
-
-        if (client == null)
-        {
-            return NotFound();
-        }
-
-        return client;
+        var client = await clientService.GetByIdAsync(id, cancellationToken);
+        return client is null ? NotFound() : Ok(client);
     }
 
-    // POST: api/clients
+    /// <summary>Creates a client.</summary>
     [HttpPost]
-    public async Task<ActionResult<Client>> PostClient(Client client)
+    [ProducesResponseType(typeof(ClientDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ClientDto>> CreateClient(
+        [FromBody] UpsertClientRequest request,
+        CancellationToken cancellationToken)
     {
-        _context.Clients.Add(client);
-        await _context.SaveChangesAsync();
-
+        var client = await clientService.CreateAsync(request, cancellationToken);
         return CreatedAtAction(nameof(GetClient), new { id = client.Id }, client);
     }
 
-    // PUT: api/clients/5
-    [HttpPut("{id}")]
-    public async Task<IActionResult> PutClient(int id, Client client)
+    /// <summary>Updates an existing client.</summary>
+    [HttpPut("{id:int}")]
+    [ProducesResponseType(typeof(ClientDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ClientDto>> UpdateClient(
+        int id,
+        [FromBody] UpsertClientRequest request,
+        CancellationToken cancellationToken)
     {
-        if (id != client.Id)
-        {
-            return BadRequest();
-        }
-
-        _context.Entry(client).State = EntityState.Modified;
-
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!_context.Clients.Any(e => e.Id == id))
-            {
-                return NotFound();
-            }
-            throw;
-        }
-
-        return NoContent();
+        var client = await clientService.UpdateAsync(id, request, cancellationToken);
+        return client is null ? NotFound() : Ok(client);
     }
 
-    // DELETE: api/clients/5
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteClient(int id)
+    /// <summary>Deletes a client that has no invoices.</summary>
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> DeleteClient(
+        int id,
+        CancellationToken cancellationToken)
     {
-        var client = await _context.Clients
-            .Include(c => c.Invoices)
-            .FirstOrDefaultAsync(c => c.Id == id);
-
-        if (client == null)
+        var result = await clientService.DeleteAsync(id, cancellationToken);
+        return result switch
         {
-            return NotFound();
-        }
-
-        // Check if the client has existing invoices (enforcing our Restrict delete behavior)
-        if (client.Invoices.Any())
-        {
-            return BadRequest(new { message = "Cannot delete client with existing invoices." });
-        }
-
-        _context.Clients.Remove(client);
-        await _context.SaveChangesAsync();
-
-        return NoContent();
+            ClientDeleteResult.Deleted => NoContent(),
+            ClientDeleteResult.NotFound => NotFound(),
+            ClientDeleteResult.HasInvoices => Conflict(new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = "Client cannot be deleted",
+                Detail = "This client has invoices. Remove or reassign the invoices before deleting the client."
+            }),
+            _ => throw new InvalidOperationException($"Unexpected client deletion result: {result}.")
+        };
     }
 }
