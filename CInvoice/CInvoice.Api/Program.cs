@@ -23,6 +23,8 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
+    options.Cookie.SameSite = SameSiteMode.None;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Events.OnRedirectToLogin = context =>
     {
         context.Response.StatusCode = StatusCodes.Status401Unauthorized;
@@ -39,7 +41,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy(BlazorClientPolicy, policy =>
     {
-        policy.WithOrigins("http://localhost:5106", "https://localhost:7220")
+        policy.WithOrigins("http://localhost:5106", "https://localhost:7220", "https://lmochesane.github.io")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
