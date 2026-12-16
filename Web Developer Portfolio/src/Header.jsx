@@ -8,7 +8,7 @@ function Header(){
              <div className="nav-links">
                <a href="https://www.linkedin.com/in/Mochesane" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                <a href="mailto:kmochesane65@gmail.com">Email</a>
-               <a className="nav-resume" href="R.Mochesane_Software-Dev_CV.pdf" target="_blank" rel="noopener noreferrer">Resume / CV</a>
+               <a className="nav-resume" href="RMochesane - Full-Stack Software Developer CV.pdf" target="_blank" rel="noopener noreferrer">Resume / CV</a>
              </div>
            </nav>
        </section>
