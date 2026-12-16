@@ -2,15 +2,16 @@ import './Header.css'
 
 function Header(){
     return (
-      <>
        <section>
            <nav className="navbar">
-             <ul><a href="https://www.linkedin.com/in/Mochesane">LinkedIn</a></ul>
-             <ul><a href="mailto:kmochesane65@gmail.com">Email</a></ul>
-             <ul><a href="R.Mochesane_Software-Dev_CV.pdf" target="_blank" rel="noopener noreferrer">Resume/CV</a></ul>
+             <a className="nav-brand" href="#top" aria-label="Return to top">RM</a>
+             <div className="nav-links">
+               <a href="https://www.linkedin.com/in/Mochesane" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+               <a href="mailto:kmochesane65@gmail.com">Email</a>
+               <a className="nav-resume" href="R.Mochesane_Software-Dev_CV.pdf" target="_blank" rel="noopener noreferrer">Resume / CV</a>
+             </div>
            </nav>
        </section>
-      </>
     );
 }
 

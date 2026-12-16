@@ -13,10 +13,9 @@ function Cards() {
     return(
         <section className="Expertise-Cards">
          <div className="myExpertise">
-            <h4>
-                <p>MY TOOLKIT</p>
-            </h4>
-            <p>Designing, engineering, and deploying robust , high performance enterprise applications.</p>
+            <p className="section-kicker">Capabilities</p>
+            <h2>My toolkit</h2>
+            <p>Designing, engineering, and deploying robust, high-performance enterprise applications.</p>
          </div>
 
            <div className="cards">

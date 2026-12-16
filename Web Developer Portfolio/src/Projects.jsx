@@ -1,5 +1,3 @@
-import meHeadShot from './assets/meHeadShot.jpg';
-import SprintDesk from './assets/SprintDesk.jpg';
 import './Projects.css'
 
 function Projects () {
@@ -7,36 +5,33 @@ function Projects () {
         <>
         <section className="myProjects">
              <div className="MyWork">
-                 <h4>
-                     <p>WHAT I'VE BUILT</p>
-                 </h4>
-                 <p>Below I present the projects I have built until date.</p>
+                 <p className="section-kicker">Selected work</p>
+                 <h2>What I've built</h2>
+                 <p>Full-stack applications focused on reliable workflows and practical business outcomes.</p>
              </div>
             <section className="project-1">
-
-                 <div className="project-1-image">
-                     <img
-                         className="project-1-img"
-                         src={meHeadShot} 
-                         alt="Relebohile Mochesane"
-                     />
-                 </div>
-
                  <div className="project-1-text">
-                     <h2>This very website</h2>
-                     {/* <br /> */}
+                      <h2>
+                          <a
+                              href="https://lmochesane.github.io/CInvoice/"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="View C-Invoice project"
+                          >
+                              C-Invoice
+                          </a>
+                      </h2>
                      <div className="projectDescription">
-                          <p>A fully funtional website built using HTML, React and CSS. It stands as the first project and it is through it that I put 
-                              into practice some fundamentals of react. It was built from scratch using React as the primary tool, showcasing my approach to web development.
+                          <p>A full-stack invoice and billing management web application built 100% in C# with a Blazor WebAssembly client and an ASP.NET Core Web API backend.
+                             It showcases end-to-end client and invoice workflows, shared domain models, persistent storage with Entity Framework Core and SQLite, and automated deployment to GitHub Pages and Render.
                           </p>
                      </div>
 
                          <h3>Highlights from this project:</h3>
-                         <p>- Creating and maintaining reusable components</p>
-                         <p>- Ensuring the website's ineractivity  was maintained</p>
-                         <p>- A sharpened sense of detail to obtain a seamless user experience</p>
-                         {/* < br/> */}
-                         <h5>React | HTML | CSS</h5>
+                         <p>- Sharing domain models and validation across client and API via CInvoice.Shared</p>
+                         <p>- Implementing cross-origin cookie authentication and resilient HTTP error handling</p>
+                         <p>- Automatic subpath builds, asset fingerprinting, and SPA fallbacks with GitHub Actions</p>
+                         <h5>C# | .NET 10 | Blazor WebAssembly | ASP.NET Core Web API | EF Core | SQLite</h5>
                 
                  </div>
             </section>
@@ -45,8 +40,16 @@ function Projects () {
             <section className="project-2">
 
                  <div className="project-2-text">
-                     <h2>SprintDesk</h2>
-                     {/* <br /> */}
+                     <h2>
+                         <a
+                             href="https://lmochesane.github.io/SprintDesk/"
+                             target="_blank"
+                             rel="noopener noreferrer"
+                             aria-label="View SprintDesk project"
+                         >
+                             SprintDesk
+                         </a>
+                     </h2>
                      <div className="projectDescription">
                           <p>A production-grade full-stack task management web application that features a React frontend,
                             hosted on GitHub Pages and an ASP.NET Core Web API powered by Entity Framework Core and SQLite on Render.
@@ -55,28 +58,10 @@ function Projects () {
 
                          <h3>Highlights from this project:</h3>
                          <p>- Full-Stack ASP.NET Core & React Architecture</p>
-                         <p>- Granula RBAC Security Scoping</p>
+                         <p>- Granular RBAC Security Scoping</p>
                          <p>- EF Core & SQLite Data Persistence</p>
-                         {/* < br/> */}
                          <h5>React | Vite | ASP.NET Core Web API | EF Core | SQLite</h5>
                  </div>
-
-                 <div className="project-2-image">
-                    <a href="https://lmochesane.github.io/SprintDesk/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-image-link"
-                          aria-label="View SprintDesk project"
-                          >
-                     <img
-                         className="project-2-img"
-                         src={SprintDesk} 
-                         alt="SprintDesk"
-                        />
-                    </a>
-                 </div>
-
-            
              </section>
         </section>
         </>

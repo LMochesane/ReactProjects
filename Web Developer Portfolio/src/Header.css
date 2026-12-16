@@ -1,44 +1,77 @@
 .navbar {
-  background-color: rgb(255, 253, 253);
-  box-shadow: 0 4px 12px rgba(1, 1, 1, 1);
-  overflow: hidden;
-  color: beige;
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-  text-decoration: none;
-  width: 100%;
-  height: 45px;
-  justify-content: center;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e2e6ed;
+  backdrop-filter: blur(14px);
+  height: 72px;
+  padding: 0 max(24px, calc((100% - 1120px) / 2));
   display: flex;
-  gap: 0.01rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
   top: 0;
   position: fixed;
   z-index: 1000;
 }
 
-.navbar a{
-  float: right;
-  padding: 8px;
-  text-decoration: none;
-  text-align: center;
+.nav-brand {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #b9c3d4;
+  border-radius: 50%;
+  color: #18284a !important;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 13px;
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-  /* background-color: rgb(255, 255, 255); */
-  color: rgb(8, 11, 78);
-  align-items: center;
-  border-top-right-radius: 8px;
-  border-top-left-radius: 8px;
-}  
-
-.navbar a:hover {
-  /* background-color: rgb(255, 255, 255); */
-  color: rgb(8, 11, 78);
-  transition-duration: 0.7s;
-  transition: 0.3s ease;
-  transform: scale(1.1);
-  text-decoration: underline;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
 }
 
-/* .navbar ul a:hover{
-  border-top-right-radius: 8px;
-  border-top-left-radius: 8px;
-} */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar a{
+  padding: 9px 12px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+  color: #4d5668;
+  border-radius: 8px;
+}  
+
+.navbar .nav-links a:hover {
+  color: #18284a;
+  background: #f0f3f8;
+}
+
+.navbar .nav-resume {
+  margin-left: 4px;
+  border: 1px solid #18284a;
+  color: #18284a;
+}
+
+.navbar .nav-resume:hover {
+  background: #18284a;
+  color: #ffffff;
+}
+
+@media (max-width: 680px) {
+  .navbar {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .navbar a {
+    padding: 8px;
+    font-size: 12px;
+  }
+}

@@ -1,60 +1,96 @@
 .myExpertise {
   text-align: center;
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-  font-size: 16px;
-  color: rgb(8, 11, 78);
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  color: #172033;
 }
 
-.myExpertise h4 {
-  text-decoration: underline;
-  font-family: Georgia, serif;
+.myExpertise h2,
+.MyWork h2 {
+  margin: 8px 0 10px;
+  color: #18284a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.myExpertise > p:last-child,
+.MyWork > p:last-child {
+  margin: 0 auto;
+  max-width: 620px;
+  color: #687184;
+  line-height: 1.7;
+}
+
+.section-kicker {
+  margin: 0;
+  color: #3159a5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.Expertise-Cards {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 72px;
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 20px 15px;
-  justify-content: center;
-  align-items: center;
+  gap: 12px;
+  max-width: 660px;
+  margin: 32px auto 0;
+  padding: 0;
 }
 
 .tech-card {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 5px;
-  /* Applies continuous independent bouncing animation to the container */
-  animation: float-bounce 3s ease-in-out infinite;
+  min-height: 112px;
+  background: #ffffff;
+  border: 1px solid #dde2ea;
+  border-radius: 14px;
 }
-
-/* Stagger the bounce timing for each individual card container */
-.cards .tech-card:nth-child(1) { animation-delay: 0s; }
-.cards .tech-card:nth-child(2) { animation-delay: 0.3s; }
-.cards .tech-card:nth-child(3) { animation-delay: 0.6s; }
-.cards .tech-card:nth-child(4) { animation-delay: 0.9s; }
-.cards .tech-card:nth-child(5) { animation-delay: 1.2s; }
-.cards .tech-card:nth-child(6) { animation-delay: 1.5s; }
-.cards .tech-card:nth-child(7) { animation-delay: 1.8s; }
-.cards .tech-card:nth-child(8) { animation-delay: 2.1s; }
-.cards .tech-card:nth-child(9) { animation-delay: 2.4s; }
 
 .tech-card-img {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%; /* Ensures the image itself is strictly circular */
-  object-fit: cover;  /* Prevents image distortion */
-  box-shadow: 0 4px 12px rgba(0, 1, 1, 2); /* Optional: gives depth to the circle */
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: contain;
+  filter: grayscale(0.15);
+  transition: transform 180ms ease, filter 180ms ease;
 }
 
-/* Keyframes for the continuous bouncing/floating effect */
-@keyframes float-bounce {
-  0%, 100% {
-    transform: translateY(0);
+.tech-card:hover {
+  border-color: #bdc7d7;
+  box-shadow: 0 10px 24px rgba(31, 42, 68, 0.07);
+}
+
+.tech-card:hover .tech-card-img {
+  transform: translateY(-3px);
+  filter: grayscale(0);
+}
+
+@media (max-width: 680px) {
+  .Expertise-Cards {
+    width: calc(100% - 32px);
   }
-  50% {
-    transform: translateY(-10px); /* Adjust height of the bounce here */
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tech-card {
+    min-height: 92px;
+  }
+
+  .tech-card-img {
+    width: 58px;
+    height: 58px;
   }
 }

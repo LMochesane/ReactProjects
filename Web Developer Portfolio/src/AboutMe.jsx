@@ -1,33 +1,39 @@
+import './AboutMe.css';
+
 function AboutMe() {
-    return(
-         <section className="mystory">
-        <div className="myPeak">
-           <h2>In a nutshell...</h2>
-        </div>
+    const specialties = [
+        'System Architecture',
+        'Software Design Patterns',
+        'Database & API Engineering',
+        'C# & .NET Enterprise Backend',
+        'Cloud & Full-Stack Development'
+    ];
 
-  
-        <div className="shortIntro">
-          <p>I'm a software developer who solves complex problems through code and transforming ideas into practical digital solutions.
-            <br />
-            <br />
-            I'm continuously learning and challenging myself through hands-on projects, with a particular interest in full-stack development, clean code, and building
-            high-performance architectures.
-          </p>
-        </div>
+    return (
+        <section className="mystory" aria-label="About Relebohile Mochesane">
+            <article className="about-main">
+                <p className="about-kicker">About</p>
+                <h2>In a nutshell</h2>
+                <p>
+                    I'm a software developer focused on designing and building practical digital solutions to address real-world problems.
+                </p>
+                <p>
+                    My work spans frontend and backend development, with a growing focus on software architecture, clean code, and building reliable , scalable applications. I value continuous learning and refinement.
+                    I believe a good software is built through deliberate thinking, sound engineering and a commitment to solve problems.
+                </p>
+            </article>
 
-        <div className="myPeak">
-           <h2>What I do...</h2>
-        </div>
-        <div className="shortIntro2">
-          <p>System Architecture</p>
-          <p>Software Design Patterns</p>
-          <p>Database & API Engineering</p>
-          <p>C# & .NET Enterprise Backend</p>
-          <p>Cloud & Full-Stack Development</p>
-        </div>
-       </section>
-    )
+            <aside className="about-services" aria-label="Areas of expertise">
+                <p className="about-kicker">Expertise</p>
+                <h2>What I do</h2>
+                <ul>
+                    {specialties.map((specialty) => (
+                        <li key={specialty}>{specialty}</li>
+                    ))}
+                </ul>
+            </aside>
+        </section>
+    );
 }
 
-
-export default AboutMe
+export default AboutMe;
